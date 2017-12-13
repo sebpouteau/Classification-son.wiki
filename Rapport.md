@@ -101,7 +101,7 @@ Pour voir la différence avec d'autres méthodes, j'ai décidé d'utiliser une c
 |35 | **​0.47943831494483125** | ​0.4663991975927753 |
 |40 | ​0.45235707121363816 | ​0.47141424272818144 |
 
-Comme précédemment, il faut déterminer quelle feature nous allons utiliser afin d'obtenir de bon résultat. Le réglage supplémentaire à régler est le nombre de voisins considérer pour la décision.
+Comme précédemment, il faut déterminer quelles features nous allons utiliser afin d'obtenir de bon résultat. Le réglage supplémentaire à régler est le nombre de voisins considérer pour la décision.
 
 
 Comme précédemment, nous obtenons des résultats similaires en dessous des 50%. 
