@@ -140,7 +140,7 @@ Une augmentation du nombre d’échantillons pour l'ensemble d'entraînement per
 ## Pour aller plus loin
 
 ### classification par réseau de neurones binaire
-Je suis en train de tester une nouvelle approche. Jusqu’à présent, j'essayais de faire de la classification multiclasses, et cela ne fonctionne pas vraiment. La méthode que je propose maintenant est d'essayer de classifier les classes de façon binaire, c'est à dire une classe contre toutes les autres pour savoir si oui ou non l’échantillon lui appartient. Il est peut-être plus facile de séparer deux ensembles que de séparer 8 ensembles.
+Je suis en train de tester une nouvelle approche. Jusqu’à présent, j'essayais de faire de la classification multi classes, et cela ne fonctionne pas vraiment. La méthode que je propose maintenant est d'essayer de classifier les classes de façon binaire, c'est à dire une classe contre toutes les autres pour savoir si oui ou non l’échantillon lui appartient. Il est peut-être plus facile de séparer deux ensembles que de séparer 8 ensembles.
 
 Cette méthode est en cours de développement, mais voici quelques résultats obtenus lors de la séparation des différentes classes:
 - Classe 1 vs all : 0.89286
