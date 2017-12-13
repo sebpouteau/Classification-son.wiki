@@ -147,20 +147,24 @@ Ces résultats ne sont pas satisfaisants comparer au résultat normalement attei
 Une augmentation du nombre d’échantillon pour l'ensemble d'entrainement permettrait peu être également d'augmenté les performances. 
 
 
-## pour aller plus loin
+## Pour aller plus loin
 
 ### classification par réseau de neurones binaire
 
 Je suis entrain de tester une nouvelle approche. Jusqu’à présent, j'essayais de faire de la classification multi-classes, et cela ne fonctionne pas vraiment. La méthode que je propose maintenant est d'essayer de classifier les classe de façon binaire, c'est a dire une classe contre toutes les autres pour savoir si oui ou non l’échantillon lui appartient. Il est peu être plus facile de séparer deux ensemble que de séparer 8 ensembles.
 
-Actuellement, cette méthode est en cours de développement, mais voici quelque résultats obtenus lors de la sépartion des différentes classes:
-- Classe 1 vs all
-- Classe 1 vs all
-- Classe 1 vs all
-- Classe 1 vs all
-- Classe 1 vs all
-- Classe 1 vs all
-- Classe 1 vs all
+Actuellement, cette méthode est en cours de développement, mais voici quelque résultats obtenus lors de la séparation des différentes classes:
+- Classe 1 vs all : 0.89286
+- Classe 2 vs all : 0.67917
+- Classe 3 vs all : 0.77239
+- Classe 4 vs all : 0.75547
+- Classe 5 vs all : 0.625
+- Classe 6 vs all : 0.58647
+- Classe 7 vs all : 0.56934
+- Classe 8 vs all : 0.74615
+
+Ces résultats sont encouragent. Ces valeurs nous montre que la classe 1 est séparable du reste, et que pour les classe 5, 6, 7 c'est assez difficile. Nous pourrions en tenir compte lors du choix de la classe dans la partie optimisation. 
+
 
 ## Retour sur le projet
 
