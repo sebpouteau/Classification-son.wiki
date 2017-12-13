@@ -39,15 +39,15 @@ L'extraction d'information avec Librosa est assez coûteuse en temps. J'ai donc 
 
 
 Voici les informations que j'ai extraites:
-- mfcc
-- chroma_stft
-- melspectrogram
-- contrast
-- tonnetz
-- spectral_contrast
-- spectral_rolloff
-- tempogram
-- poly_features
+- mfcc              (40 echantillons)
+- chroma_stft       (12 échantillons)
+- melspectrogram    (128 échantillons)
+- contrast          (7 échantillons)
+- tonnetz           (6 échantillons)
+- spectral_contrast (1 échantillons)
+- spectral_rolloff  (1 échantillons)
+- tempogram         (384 échantillons)
+- poly_features     (2 échantillons)
 
 Pour plus de détail, voir la documentation [ici](https://librosa.github.io/librosa/feature.html).
 
@@ -74,18 +74,39 @@ Pour le réseau que j'utilise est composé de 2 couches, le nombre de neurones q
 
 
 
+
+Nous pouvons constater que les résultats sont très similiare mais ne dépasse pas les 50% de réussite. L'augmentation et diminution du nombre de neurone par couche change un peu les résultats. 
+
+Nous pouvoins remarquer qu'en utilisant la MFCC allié avec les information chromatique donnent les meilleurs résultats. Par la suite nous utiliserons que c'est deux features. 
+
+
 ### Classification par KNN
 
 Pour voir la différence avec d'autre méthode, j'ai décidé d'utiliser une classification KNN. Le principe d'une classification KNN est très simple, pour chaque élément, il regarde les K voisins les plus proche et ainsi détermine la classe de l'élément.
 
+|Nombre de voisins pris en compte | 52 échantillons | 192 échantillons|
+|:-: |:-: | :-:|
+|1 | ​0.3861584754262773 | ​0.43229689067201366|
+|5 | ​0.44734202607823204| ​0.44734202607823204 |
+|10 | ​0.44834503510531326 | ​0.47241725175526267 |
+|15 | ​0.45937813440320674 | ​0.45636910732196306 |
+|20 | ​0.45636910732196306 | **​0.4774322968906688** |
+|25 | ​0.438314944834501 | ​0.43931795386158223 |
+|30 | ​0.4543630892678006 | ​0.43530591775325733 |
+|35 | **​0.47943831494483125** | ​0.4663991975927753 |
+|40 | ​0.45235707121363816 | ​0.47141424272818144 |
+
+
 Comme précédemment, il faut déterminer quelle feature nous allons utiliser afin d'obtenir de bon résultat. Le réglage supplémentaire à régler est le nombre de voisins considérer pour la décision.
 
 
-
+Comme précédemment, nous obtenons des résultat similaire en dessous des 50%. 
 
 ### Optimisation des résultats
 
-Les résultats obtenus par les deux méthodes utilisés ne sont pas convainquent. Cependant,pour optimiser les résultats
+Les résultats obtenus par les deux méthodes utilisés ne sont pas convainquent. Cependant, si nous comparons les résultats que nous donnent les différents réseaux et les KNN. (prise en compte des 3 meilleurs réseaux de neurone et des 2 meilleurs KNN)
+
+
 
 
 
@@ -106,6 +127,7 @@ Une augmentation du nombre d’échantillon pour l'ensemble d'entrainement perme
 
 ### classification par réseau de neurones binaire
 
+Je suis entrain de tester une nouvelle approche. Jusqu’à présent, j'essayais de faire de la classification multi-classes, et cela ne fonctionne pas vraiment. La méthode que je propose maintenant est d'essayer de classifier les classe de façon binaire, c'est a dire une classe contre toutes les autres pour savoir si oui ou non l’échantillon lui appartient. Il est peu être plus facile de séparer deux ensemble que de séparer 8 ensembles.
 
 ## Retour sur le projet
 
