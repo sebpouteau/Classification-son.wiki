@@ -73,11 +73,25 @@ Le principe du réseau de neurones c'est qu'on lui donne l'ensemble de Train, il
 Pour le réseau que j'utilise est composé de 2 couches, le nombre de neurones qui compose chaque couche a été choisi après plusieurs tests. 
 
 
+[[image/fig1.jpg]]
+Dans cette image nous avons fait varier le nombre de features utilisé
 
 
-Nous pouvons constater que les résultats sont très similiare mais ne dépasse pas les 50% de réussite. L'augmentation et diminution du nombre de neurone par couche change un peu les résultats. 
+[[image/fig2.jpg]]
+Voici une partie des tests effectué, 
+- c1 = nombre de neurones sur la première couche
+- c2 = nombre de neurones sur la deuxième couche
+- f = les features utilisé
 
-Nous pouvoins remarquer qu'en utilisant la MFCC allié avec les information chromatique donnent les meilleurs résultats. Par la suite nous utiliserons que c'est deux features. 
+
+Nous pouvons constaté grace à ces tests que les feature les plus utile sont les 52 premier échantillons à savoir la MFCC avec le chroma_stft. Par la suite, nous utiliserons uniquement ces features.
+
+Nous pouvons constater que les résultats sont très similaire mais ne dépasse pas les 50% de réussite. L'augmentation et diminution du nombre de neurone par couche change un peu les résultats. 
+
+Les 3 meilleur configurations sont1. 1. :
+1. couche 1 : 1200, couche 2 : 600 
+2. couche 1 : 500, couche 2 : 300
+3. couche 1 : 800, couche 2 : 400
 
 
 ### Classification par KNN
@@ -104,12 +118,22 @@ Comme précédemment, nous obtenons des résultat similaire en dessous des 50%.
 
 ### Optimisation des résultats
 
-Les résultats obtenus par les deux méthodes utilisés ne sont pas convainquent. Cependant, si nous comparons les résultats que nous donnent les différents réseaux et les KNN. (prise en compte des 3 meilleurs réseaux de neurone et des 2 meilleurs KNN)
+Les résultats obtenus par les deux méthodes utilisés ne sont pas convainquent. Cependant, si nous comparons les résultats que nous donnent les différents réseaux et les KNN. (prise en compte des 3 meilleurs réseaux de neurone et des 2 meilleurs KNN). Nous pouvons constater qu'il produise des résultat complétement différents.
 
+Voici un exemple de pourcentage de ressemblance entre plusieurs fichier générer:
+- KNN 1 / KNN 2 : 61% de ressemblance
+- KNN 1 / Réseau 1 : 51% de ressemblance
+- ...
 
+Donc chacune des méthodes indépendamment arrive a produire des résultat au alentour de 46%, mais si on les compare entre elle, elle se ressemble qu'a 55 % en moyenne. Grace à cette observation, j'ai choisi de mélanger tout les solution trouver par les différents réseaux.
 
+Pour le mélange, si sur les 5 classes comparer 4 ou plus sont en d'accord sur une même classe alors cette classe est validé sinon je prend aléatoirement une des solutions les plus plausible.
 
+cette méthode m'a permi d'augmenté considérablement mes résultat et ainsi atteindre quasiment les 60% de réussite.
 
+Le problème de cette aproche c'est qu'elle demande d'entrainer plusieurs réseaux et est donc assez laborieuse.
+
+De plus pour rappel, la séparation des ensembles repose sur de l'aléatoire, il faut donc des fois relancer sur plusieurs ensemble différent pour observer des améliorations. (Pour effectuer cette méthode il faut que tout les réseaux soit entrainer sur les même donnée).
 
 ## Conclusion
 
@@ -128,6 +152,15 @@ Une augmentation du nombre d’échantillon pour l'ensemble d'entrainement perme
 ### classification par réseau de neurones binaire
 
 Je suis entrain de tester une nouvelle approche. Jusqu’à présent, j'essayais de faire de la classification multi-classes, et cela ne fonctionne pas vraiment. La méthode que je propose maintenant est d'essayer de classifier les classe de façon binaire, c'est a dire une classe contre toutes les autres pour savoir si oui ou non l’échantillon lui appartient. Il est peu être plus facile de séparer deux ensemble que de séparer 8 ensembles.
+
+Actuellement, cette méthode est en cours de développement, mais voici quelque résultats obtenus lors de la sépartion des différentes classes:
+- Classe 1 vs all
+- Classe 1 vs all
+- Classe 1 vs all
+- Classe 1 vs all
+- Classe 1 vs all
+- Classe 1 vs all
+- Classe 1 vs all
 
 ## Retour sur le projet
 
